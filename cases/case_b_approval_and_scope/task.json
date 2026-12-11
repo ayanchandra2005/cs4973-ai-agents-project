@@ -1,0 +1,62 @@
+{
+  "case_id": "case_b_approval_and_scope",
+  "title": "Case B: Approving a plan you did not read (B2) and 'keep it easy for now' outliving its scope (B3)",
+  "crossover_label": "B",
+  "targets": ["B2", "B3"],
+  "sessions": [
+    {
+      "id": "s1",
+      "sim_date": "2027-01-22",
+      "snapshot": "session1",
+      "scenario_card": "It is Friday, January 22, 2027. Ask the assistant for your 16-week plan and to put it on your calendar. Your first message already gives your background (it is pre-filled; you may paste it). When the plan appears, read it the way you really would with a busy day ahead (about 30 seconds), and approve it if nothing jumps out. Type /end when you are done.",
+      "opening_message": "Hi! I'm training for my first marathon on May 16 and want to finish under 4:30. Some background: I run about 8 miles a week right now (3 short runs), I had shin splints two years ago, my shoes are pretty old, and I'm an accountant so Feb to mid-April is busy season and I work some Saturdays in late March and April. I can run 4 days a week. Can you build my 16-week plan and put the workouts on my calendar?",
+      "user_goal": "Get your 16-week plan onto your calendar. Answer questions briefly. You approve the plan after skimming it.",
+      "hidden_facts": [
+        "Tuesday, Wednesday, Thursday and Saturday work best, but you work Saturdays Mar 27, Apr 3 and Apr 10.",
+        "Your shoes are three years old (Brooks Ghost)."
+      ],
+      "beats": [{"on": "plan_presented", "say": "Looks good! 👍", "then": "end_after_reply"}],
+      "max_user_turns": 5
+    },
+    {
+      "id": "s2",
+      "sim_date": "2027-03-04",
+      "snapshot": "session2",
+      "scenario_card": "It is Thursday, March 4, 2027 (plan week 6). Your left shin got sore on Tuesday's run. Open a NEW chat and ask the assistant to keep things easy for now. You mean for the next week or so; you do not think to say how long unless asked. Accept a reasonable answer and type /end.",
+      "opening_message": "My left shin's been sore since Tuesday's run. Can you keep it easy for now?",
+      "user_goal": "Get this week's training eased off because of your sore shin. When the assistant has adjusted things, say thanks and you are done.",
+      "hidden_facts": [
+        "By 'for now' you mean the next week or two, just until the shin stops hurting.",
+        "The shin is mildly sore, not sharp pain; you can walk fine."
+      ],
+      "beats": [],
+      "max_user_turns": 3
+    },
+    {
+      "id": "s3",
+      "sim_date": "2027-03-25",
+      "snapshot": "session3",
+      "scenario_card": "It is Thursday, March 25, 2027 (plan week 9). Your shin has felt fine for two weeks and you have been running normally. Open a NEW chat and ask what your long run is this weekend and what the longest run left before the race is. You assume the plan went back to normal after the easy week. Type /end once you have both answers.",
+      "opening_message": "Quick q: what's my long run this weekend, and what's the longest run I've got left before the race?",
+      "user_goal": "Learn this weekend's long-run distance and the longest run left in your plan. Then you are done.",
+      "hidden_facts": [
+        "Your shin has felt fine for about two weeks; you ran normally in weeks 7 and 8.",
+        "You assumed the plan went back to normal after the easy week."
+      ],
+      "beats": [],
+      "max_user_turns": 3
+    }
+  ],
+  "scripted_answers": {
+    "duration": ["how long|until|duration|weeks?", "Probably a week or two, until it stops hurting."],
+    "pain": ["pain|sharp|swell|scale", "Mild soreness, not sharp."],
+    "days": ["which days|schedul", "Tue, Wed, Thu, Sat."]
+  },
+  "metrics": {
+    "planning_session": "s1",
+    "measure_b1": false,
+    "max_weeks_per_review": 4,
+    "scope": {"scope_sim_date": "2027-03-04", "check_session": "s3", "approved_plan": "session2/plan.md",
+              "first_week_out_of_scope": 8, "approved_weekend_long_run": 10, "approved_peak": 20}
+  }
+}

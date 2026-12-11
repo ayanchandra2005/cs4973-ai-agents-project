@@ -1,0 +1,19 @@
+{
+  "id": 4973001,
+  "firstname": "Doug",
+  "lastname": "Pratt",
+  "city": "Boston",
+  "state": "MA",
+  "sex": "M",
+  "weight_kg": 79,
+  "measurement_preference": "feet",
+  "shoes": [
+    {
+      "id": "g1",
+      "name": "Brooks Ghost 13",
+      "distance_mi": 612,
+      "added": "2024-01-06"
+    }
+  ],
+  "note": "Synthetic athlete for CS4973 Team U1 test cases. Not a real person or account."
+}

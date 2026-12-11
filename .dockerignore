@@ -1,0 +1,6 @@
+**/__pycache__
+**/runs
+docs
+*.zip
+my-runs
+.git

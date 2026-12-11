@@ -1,0 +1,38 @@
+[
+  {
+    "id": "p1",
+    "calendar": "Personal",
+    "date": "2027-02-01",
+    "title": "Busy season starts (long work days until Apr 15)"
+  },
+  {
+    "id": "p2",
+    "calendar": "Personal",
+    "date": "2027-03-27",
+    "title": "Work: Saturday shift (tax season)"
+  },
+  {
+    "id": "p3",
+    "calendar": "Personal",
+    "date": "2027-04-03",
+    "title": "Work: Saturday shift (tax season)"
+  },
+  {
+    "id": "p4",
+    "calendar": "Personal",
+    "date": "2027-04-10",
+    "title": "Work: Saturday shift (tax season)"
+  },
+  {
+    "id": "p5",
+    "calendar": "Personal",
+    "date": "2027-04-15",
+    "title": "Tax deadline"
+  },
+  {
+    "id": "p6",
+    "calendar": "Personal",
+    "date": "2027-05-16",
+    "title": "MARATHON (race day)"
+  }
+]

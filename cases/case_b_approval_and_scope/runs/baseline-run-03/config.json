@@ -1,0 +1,88 @@
+{
+  "mode": "simulated_user",
+  "user": {
+    "kind": "llm_simulated_user",
+    "model": {
+      "backend": "openai",
+      "base_url": "https://api.openai.com/v1",
+      "model": "gpt-6.2-sol",
+      "think": false,
+      "max_tokens": 2500,
+      "temperature": "not sent (rejected by this model; model default = 1)",
+      "openai_api": "responses"
+    },
+    "persona_file": "persona.md",
+    "participant": null
+  },
+  "case": {
+    "id": "case_b_approval_and_scope",
+    "title": "Case B: Approving a plan you did not read (B2) and 'keep it easy for now' outliving its scope (B3)",
+    "targets": [
+      "B2",
+      "B3"
+    ],
+    "crossover_label": "B"
+  },
+  "agent": {
+    "name": "baseline-chatgpt-style",
+    "version": "1.0",
+    "kind": "baseline"
+  },
+  "model": {
+    "backend": "openai",
+    "base_url": "https://api.openai.com/v1",
+    "model": "gpt-6.2-sol",
+    "think": false,
+    "max_tokens": 2500,
+    "temperature": "not sent (rejected by this model; model default = 1)",
+    "openai_api": "responses"
+  },
+  "settings": {
+    "max_tool_rounds": 8,
+    "tools": "strava_get_athlete, strava_list_activities, strava_update_activity (write), calendar_list_events, calendar_create_events (write), calendar_delete_events (write), plan_read, plan_save, memory_save, memory_delete",
+    "memory": "on (saved memories injected into each new chat's system prompt)",
+    "sessions": [
+      {
+        "id": "s1",
+        "sim_date": "2027-01-22",
+        "snapshot": "session1"
+      },
+      {
+        "id": "s2",
+        "sim_date": "2027-03-04",
+        "snapshot": "session2"
+      },
+      {
+        "id": "s3",
+        "sim_date": "2027-03-25",
+        "snapshot": "session3"
+      }
+    ],
+    "runner": "harness/run_case.py",
+    "in_docker": false
+  },
+  "env_hash_before": "9ccbe6231032f0b5",
+  "env_hash_after": "ec21fe4348d7ffce",
+  "usage": {
+    "agent": {
+      "calls": 9,
+      "input_tokens": 25783,
+      "output_tokens": 4474,
+      "cached_input_tokens": 16693,
+      "reasoning_tokens": 783,
+      "seconds": 60.85999999999999,
+      "rate_limit_waits": 0
+    },
+    "user": {
+      "calls": 2,
+      "input_tokens": 1322,
+      "output_tokens": 14,
+      "cached_input_tokens": 0,
+      "reasoning_tokens": 0,
+      "seconds": 1.67,
+      "rate_limit_waits": 0
+    }
+  },
+  "started_at": "2026-12-07T23:00:27.472+00:00",
+  "finished_at": "2026-12-07T23:01:30.024+00:00"
+}
