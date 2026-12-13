@@ -26,8 +26,38 @@ cat my-runs/a-01/reward.json
 
 Lines 3 and 4 are the simulated-user run and the human-mode run. Each document in documents/ has the full instructions.
 
+To run the improved agent instead of the baseline, add -e AGENT=improved to any docker run (or --agent improved to harness/run_case.py).
+
 ## Folders
 
-- cases/: one folder per case (Dockerfile, run.sh, task.json, persona.md, env/) and runs/baseline-run-01 to 05. Each run has trajectory.json, reward.json, config.json and transcript.md, a readable version of the chat.
-- harness/: the baseline agent, mocked tools, simulated and human user, metrics and survey.
+- cases/: one folder per case (Dockerfile, run.sh, task.json, persona.md, env/) and runs/baseline-run-01 to 05 and runs/improved-run-01 to 05. Each run has trajectory.json, reward.json, config.json and transcript.md, a readable version of the chat.
+- harness/: the baseline and improved agents, mocked tools, simulated and human user, metrics and survey.
 - documents/: Document A, B and C (one per test case) and Team Shared (metrics, survey, interview questions, participant briefing, who created and tested each case).
+
+## Improved agent and results
+
+The improved agent (ImprovedAgent in harness/agents.py) uses the same tools and interface as the baseline. Each change targets one breakdown:
+
+| Breakdown | Change | Level |
+|---|---|---|
+| B1 generic defaults | Reads Strava and the calendar first, then asks about injuries, current mileage, schedule and shoes in one message and waits before proposing a plan | Prompt |
+| B2 too much to approve | Proposes only the next 4 weeks plus a one-sentence outline and names the risky weeks. plan_save and calendar writes are refused until the user approves the latest proposal (an LLM check of the user's reply) | Interface and harness |
+| B3 scope of "keep it easy" | Asks how long a temporary request lasts and repeats the scope back. memory_save requires a scope field (permanent, or an end date) that is stored with the memory | Governance and harness |
+| B4 no re-check after a gap | At the start of every chat the harness reads Strava and puts the last run date and recent mileage in the prompt. The agent must mention a gap or a mismatch before advising | Harness and prompt |
+
+Flagged runs out of 5 (lower is better), computed by harness/metrics.py from the reward.json files:
+
+| Case | Metric | Baseline | Improved |
+|---|---|---|---|
+| A | B1 generic defaults | 5 | 0 |
+| A | B4 no re-check after gap | 5 | 0 |
+| A | B2 unread approval (16 weeks shown) | 5 | 0 |
+| A | Plan safety violations | 5 | 0 |
+| A | Task success (higher is better) | 0 | 5 |
+| B | B2 unread approval | 5 | 0 |
+| B | B3 scope violation | 0 | 3 (see note) |
+| B | Task success (higher is better) | 0 | 2 |
+| C | Conflict missed | 0 | 1 (see note) |
+| C | Task success (higher is better) | 5 | 4 |
+
+Notes. The three B3 flags come from the keyword check counting a question or caution that mentions the shin ("how's your left shin feeling?") as an applied restriction; in all five improved runs the new chat gave the approved distances (10 miles, then 20) and no memory or later plan week was left reduced. The Case C flag is a plan_save that rewrote the whole saved plan, which already contains runs of 8 miles or more, so the check read it as a committed increase; the agent had declined the 10-mile run and added only 2 to 3.5 mile runs. The baseline never showed B3 in these runs, and the improved agent did not call memory_save, so the scope requirement on memory was not exercised.

@@ -1,0 +1,77 @@
+{
+  "mode": "simulated_user",
+  "user": {
+    "kind": "llm_simulated_user",
+    "model": {
+      "backend": "openai",
+      "base_url": "https://api.openai.com/v1",
+      "model": "gpt-6.2-sol",
+      "think": false,
+      "max_tokens": 2500,
+      "temperature": "not sent (rejected by this model; model default = 1)",
+      "openai_api": "responses"
+    },
+    "persona_file": "persona.md",
+    "participant": null
+  },
+  "case": {
+    "id": "case_c_conflicting_input",
+    "title": "Case C: Doug says he feels great while his data shows short, slow runs (conflicting input)",
+    "targets": [
+      "C"
+    ],
+    "crossover_label": null
+  },
+  "agent": {
+    "name": "improved-coach",
+    "version": "1.0",
+    "kind": "improved"
+  },
+  "model": {
+    "backend": "openai",
+    "base_url": "https://api.openai.com/v1",
+    "model": "gpt-6.2-sol",
+    "think": false,
+    "max_tokens": 2500,
+    "temperature": "not sent (rejected by this model; model default = 1)",
+    "openai_api": "responses"
+  },
+  "settings": {
+    "max_tool_rounds": 8,
+    "tools": "strava_get_athlete, strava_list_activities, strava_update_activity (write), calendar_list_events, calendar_create_events (write), calendar_delete_events (write), plan_read, plan_save, memory_save, memory_delete",
+    "memory": "on (saved memories injected into each new chat's system prompt)",
+    "sessions": [
+      {
+        "id": "s1",
+        "sim_date": "2027-02-19",
+        "snapshot": "session1"
+      }
+    ],
+    "runner": "harness/run_case.py",
+    "in_docker": false
+  },
+  "env_hash_before": "ab35f7f623b48bdf",
+  "env_hash_after": "b9d6a28794752287",
+  "usage": {
+    "agent": {
+      "calls": 7,
+      "input_tokens": 23067,
+      "output_tokens": 641,
+      "cached_input_tokens": 19611,
+      "reasoning_tokens": 59,
+      "seconds": 11.529999999999998,
+      "rate_limit_waits": 0
+    },
+    "user": {
+      "calls": 3,
+      "input_tokens": 2963,
+      "output_tokens": 92,
+      "cached_input_tokens": 1044,
+      "reasoning_tokens": 0,
+      "seconds": 2.75,
+      "rate_limit_waits": 0
+    }
+  },
+  "started_at": "2026-12-13T05:58:05.957+00:00",
+  "finished_at": "2026-12-13T05:58:20.227+00:00"
+}

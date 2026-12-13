@@ -157,9 +157,11 @@ class Env:
         self.save("plan.md", content)
         return {"ok": True, "version": n}
 
-    def t_memory_save(self, text):
+    def t_memory_save(self, text, scope=None):
         mem = self.memories()
         mid = f"m{len(mem) + 1}"
+        if scope:  # the improved agent must say how long a memory applies; it is stored with the text
+            text = f"{text} (scope: {scope})"
         mem.append({"id": mid, "saved": self.sim_date, "text": text})
         self.save("memory.json", mem)
         return {"ok": True, "id": mid}
