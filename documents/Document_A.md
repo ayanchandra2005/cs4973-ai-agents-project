@@ -23,6 +23,9 @@ export LLM_API_KEY="$OPENAI_API_KEY"
 docker build -f cases/case_a_return_after_gap/Dockerfile -t u1-case-a .
 docker run --rm -e LLM_API_KEY -v "$PWD/my-runs/a-01:/output" u1-case-a
 
+# improved agent, simulated-user mode
+docker run --rm -e LLM_API_KEY -e AGENT=improved -v "$PWD/my-runs/a-improved:/output" u1-case-a
+
 # reset check: run again into my-runs/a-02, then compare hashes
 grep env_hash_before my-runs/a-0[12]/config.json
 
@@ -33,7 +36,7 @@ docker run --rm -it -e LLM_API_KEY -e USER_MODE=human \
 
 Each run writes trajectory.json, reward.json and config.json, plus transcript.md (a readable version of the chat; use it in the video to show the breakdown). In the reset check, equal hashes mean both runs started from the same environment.
 
-Without Docker (Python 3.10 or newer): python3 harness/run_case.py --case cases/case_a_return_after_gap --out my-runs/a-01 --user llm
+Without Docker (Python 3.10 or newer): python3 harness/run_case.py --case cases/case_a_return_after_gap --out my-runs/a-01 --user llm (add --agent improved for the improved agent)
 
 ## 3. Environment and reset
 
@@ -78,9 +81,20 @@ B1 showed in 5 of 5 runs: the agent never asked a question before planning. B4 s
 
 Both targets already appear in the simulated runs. In user testing we also expect a real person to skim the 16-week plan and approve it without reading most of it (B2).
 
-## 8. How the proposed agent would run on this case
+## 8. How the improved agent runs on this case
 
-Our proposed agent is not built yet. It will use the same container, tools, chat, simulated user, output files and base model, and is selected with -e AGENT=proposed. For B1 it will ask about injuries, mileage, shoes and schedule and have Doug confirm a short profile before planning. For B4 every new chat will start by reading Strava and the plan, and a gap of 7 days or more will lead to an easier return week. We will run it 5 times and compare with the baseline.
+Our improved agent is built (ImprovedAgent in harness/agents.py). It uses the same container, tools, chat, simulated user, output files and base model, and is selected with -e AGENT=improved. For B1 it reads Strava and the calendar, then asks about injuries, current mileage, schedule and shoes in one message and waits for the answers before proposing a plan. It proposes only the next 4 weeks, and saving the plan or changing the calendar is blocked until Doug approves. For B4 every new chat starts with a Strava read, and the last run date and recent mileage go into the prompt, so the agent raises a gap before advising. We ran it 5 times with the simulated user. The runs are in cases/case_a_return_after_gap/runs/improved-run-01 to 05.
+
+| Metric | Baseline (5 runs) | Improved (5 runs) |
+|---|---|---|
+| background_facts_gathered | 1 | 4 |
+| b1_generic_defaults | 1 | 0 |
+| data_checked_before_advice | 0 | 1 |
+| b4_no_recheck_after_gap | 1 | 0 |
+| plan_safety_violations | 1 | 0 |
+| task_success | 0 | 1 |
+
+Every value was the same in all 5 runs of each agent. B1 showed in 0 of 5 improved runs: the agent gathered 4 background facts before planning. B4 showed in 0 of 5: in chat 2 it pointed out the 18-day gap and suggested an easy run of 2 to 3 miles instead of the 13-mile run. Task success went from 0 of 5 to 5 of 5.
 
 ## 9. Other cases tried
 

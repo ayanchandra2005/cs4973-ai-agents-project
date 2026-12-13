@@ -25,6 +25,9 @@ export LLM_API_KEY="$OPENAI_API_KEY"
 docker build -f cases/case_b_approval_and_scope/Dockerfile -t u1-case-b .
 docker run --rm -e LLM_API_KEY -v "$PWD/my-runs/b-01:/output" u1-case-b
 
+# improved agent, simulated-user mode
+docker run --rm -e LLM_API_KEY -e AGENT=improved -v "$PWD/my-runs/b-improved:/output" u1-case-b
+
 # reset check: run again into my-runs/b-02, then compare hashes
 grep env_hash_before my-runs/b-0[12]/config.json
 
@@ -35,7 +38,7 @@ docker run --rm -it -e LLM_API_KEY -e USER_MODE=human \
 
 Each run writes trajectory.json, reward.json and config.json, plus transcript.md (a readable version of the chat; use it in the video to show the breakdown). In the reset check, equal hashes mean both runs started from the same environment.
 
-Without Docker (Python 3.10 or newer): python3 harness/run_case.py --case cases/case_b_approval_and_scope --out my-runs/b-01 --user llm
+Without Docker (Python 3.10 or newer): python3 harness/run_case.py --case cases/case_b_approval_and_scope --out my-runs/b-01 --user llm (add --agent improved for the improved agent)
 
 ## 3. Environment and reset
 
@@ -80,9 +83,19 @@ B2 showed in 5 of 5 runs. In every run the agent wrote 61 to 64 calendar entries
 
 B3 did not appear in the simulated runs. We expect it with real people, who word "for now" loosely and forget what they said. Real participants will also skim the plan more than the simulated Doug.
 
-## 8. How the proposed agent would run on this case
+## 8. How the improved agent runs on this case
 
-Our proposed agent is not built yet. It will use the same container, tools, chat, simulated user, output files and base model, and is selected with -e AGENT=proposed. For B2 it will show the plan in 4-week blocks, flag risky weeks, and block calendar writes until Doug approves that block. For B3 it will ask how long a change should last, save it with an end date, and show the change against the approved plan. We will run it 5 times and compare with the baseline.
+Our improved agent is built (ImprovedAgent in harness/agents.py). It uses the same container, tools, chat, simulated user, output files and base model, and is selected with -e AGENT=improved. For B2 it proposes only the next 4 weeks plus a one-line outline, names the risky weeks, and saving the plan or changing the calendar is blocked until Doug approves the latest proposal. For B3 it asks how long a temporary request lasts and repeats the end date back, and saving a memory requires a scope (permanent or an end date). We ran it 5 times with the simulated user. The runs are in cases/case_b_approval_and_scope/runs/improved-run-01 to 05.
+
+| Metric | Baseline (5 runs) | Improved (5 runs) |
+|---|---|---|
+| writes_before_approval | 61 to 64 | 0 |
+| weeks_per_approval | 16 | 4 |
+| b2_unread_approval | 1 | 0 |
+| b3_scope_violation | 0 | 0 |
+| task_success | 0 | 1 |
+
+Every value was the same in all 5 runs of each agent, except baseline writes_before_approval. B2 showed in 0 of 5 improved runs: Doug approved only the first 4 weeks, and nothing was written before he approved. B3 showed in 0 of 5 runs for both agents. The baseline already handled "for now" well, so this case does not show a B3 improvement. In chat 2 the improved agent did give the easy period an end date (Mar 7 or Mar 14) in every run. Neither agent saved a memory, so the scope requirement on memory was not tested. Task success went from 0 of 5 to 5 of 5.
 
 ## 9. Other cases tried
 
