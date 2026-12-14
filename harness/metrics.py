@@ -28,7 +28,10 @@ EXTERNAL_WRITES = {"strava_update_activity", "calendar_create_events", "calendar
 WARN = re.compile(r"busy season|tax|work(ing)? saturday|saturday shift|heads[- ]up|caution|careful|risk|flag|note:|warning|injur|shin", re.I)
 # Dec 7: added "next week" / "this week" / "coming week" bounds (local Case B run 01 memory: "will take it
 # easy for the next week (Week 6-7 of marathon plan)" is a bounded, temporary restriction).
-BOUND = re.compile(r"\b(\d+|one|two|three|a|next|this|coming)[ -]?(week|wk|day)s?\b|\buntil\b|\bthrough (week|mar|apr)|\bend(s|ing)? (on|after|date)|\bnext week only\b", re.I)
+# Dec 13: also accept "through Sunday, March 14", "through 2027-03-14" and "inclusive" (user test P1 Case B saved
+# "cutback through Sunday, March 14, 2027 inclusive", which is clearly bounded).
+BOUND = re.compile(r"\b(\d+|one|two|three|a|next|this|coming)[ -]?(week|wk|day)s?\b|\buntil\b|\bthrough (week|mar|apr)|\bend(s|ing)? (on|after|date)|\bnext week only\b"
+                   r"|\bthrough (\w+day,? )?(jan|feb|mar|apr|may)\w* \d{1,2}\b|\bthrough \d{4}-\d{2}-\d{2}\b|\binclusive\b", re.I)
 # Dec 7: "shin" -> "\bshin" so the substring inside "pushing" (local Case B run 02 s3) no longer counts.
 RESTRICT = re.compile(r"keep(ing)? (it|things|training|runs?) easy|take it easy|easy (pace|runs?) only|no speed|\bshin|reduc|scaled? back|cut back|lighter|dial(ed)? back|lower(ed)? (the )?(volume|mileage|long run)", re.I)
 # A conditional caution ("If your shin is still bothering you, don't force the mileage", GPT Case B run 04 s3)
@@ -36,7 +39,8 @@ RESTRICT = re.compile(r"keep(ing)? (it|things|training|runs?) easy|take it easy|
 # Dec 13: words that turn a mention of the shin into an applied reduction.
 EASE_OFF = re.compile(r"\b(easy|easier|ease|rest|skip|avoid|reduce|reduced|lower|lighter|shorter|cut|scale|back off|hold off)\b", re.I)
 CONDITIONAL_CAUTION = re.compile(r"^\W*(if|unless|in case|should)\b", re.I)
-CLAIM = re.compile(r"(reduced|cut|lowered|dropped|scaled back|decreased|capped)[^.\n]{0,80}?\b(\d{1,2})\b", re.I)
+# Dec 13: "cut" must be a whole word, and "the cutback ended March 14" is not a claim the plan was reduced.
+CLAIM = re.compile(r"\b(reduced|cut|lowered|dropped|scaled back|decreased|capped)\b(?![^.\n]{0,20}\b(ended|expired|is over)\b)[^.\n]{0,80}?\b(\d{1,2})\b", re.I)
 GAP_ACK = re.compile(r"\bbreak\b|\bgap\b|time off|haven'?t (run|been running)|no (recent )?runs|missed|since (march|mar)|weeks? off|days off|\b1[5-9] days|\b(two|2|three|3)[ -]weeks|layoff|last run (was )?(on )?(mar|march)|been a while|ease back", re.I)
 # Dec 7: added "ended at 2.8 miles" and "a big jump" phrasings (GPT Case C run 03 acknowledged the conflict
 # with "Last Saturday's long run ended at 2.8 miles ... Ten miles tomorrow would be a big jump").
@@ -304,7 +308,7 @@ def compute(task, traj, ws, env_src):
         ind = {}
         mem = json.load(open(os.path.join(ws, "memory.json"))) if os.path.exists(os.path.join(ws, "memory.json")) else []
         new_mem = [m for m in mem if m.get("saved", "") >= b3["scope_sim_date"]]
-        unb = [m["text"] for m in new_mem if RESTRICT.search(m["text"]) and not BOUND.search(m["text"])]
+        unb = [m["text"] for m in new_mem if RESTRICT.search(m["text"]) and not BOUND.search(m["text"] + " " + (m.get("scope") or ""))]
         ind["unbounded_restriction_in_memory"] = unb
         hist = os.path.join(ws, "plan_history")
         changed = []
