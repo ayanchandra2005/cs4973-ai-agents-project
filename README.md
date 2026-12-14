@@ -17,9 +17,9 @@ A runner (Doug) asks an AI agent to build and adjust his marathon plan from his 
 
 | Case | Folder | Breakdowns | Document | Created by | Tested by | Video |
 |---|---|---|---|---|---|---|
-| A | `cases/case_a_return_after_gap` | B1, B4 | [Document A](documents/Document_A.md) | Ayan Chandra | Lee Tamir | TBD |
-| B | `cases/case_b_approval_and_scope` | B2, B3 | [Document B](documents/Document_B.md) | Lee Tamir | Dylan Anctil | TBD |
-| C | `cases/case_c_conflicting_input` | Conflicting input (control) | [Document C](documents/Document_C.md) | Dylan Anctil | Ayan Chandra | TBD |
+| A | `cases/case_a_return_after_gap` | B1, B4 | [Document A](documents/Document_A.md) | Ayan Chandra | Lee Tamir | [Video A](https://drive.google.com/file/d/1_BHxK5SUCoPZKy2mDCGi5YYjMQS55By3/view?usp=sharing) |
+| B | `cases/case_b_approval_and_scope` | B2, B3 | [Document B](documents/Document_B.md) | Lee Tamir | Dylan Anctil | [Video B](https://drive.google.com/file/d/1WT7HMzsRMazxzX187fJ4R4f4woqyHJoI/view?usp=sharing) |
+| C | `cases/case_c_conflicting_input` | Conflicting input (control) | [Document C](documents/Document_C.md) | Dylan Anctil | Ayan Chandra | [Video C](https://drive.google.com/file/d/1JoKWAmdeEdAIzKwdXZ1BdvocAAVzd66W/view?usp=sharing) |
 
 Shared metrics, survey and interview questions are in [Team Shared](documents/Team_Shared.md).
 
