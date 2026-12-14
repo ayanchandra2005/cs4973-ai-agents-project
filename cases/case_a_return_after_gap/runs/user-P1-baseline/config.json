@@ -1,0 +1,67 @@
+{
+  "mode": "user_testing",
+  "user": {
+    "kind": "human_user",
+    "model": null,
+    "persona_file": "persona.md",
+    "participant": "P1"
+  },
+  "case": {
+    "id": "case_a_return_after_gap",
+    "title": "Case A: Planning without asking (B1) and coming back after a gap (B4)",
+    "targets": [
+      "B1",
+      "B4"
+    ],
+    "crossover_label": "A"
+  },
+  "agent": {
+    "name": "baseline-chatgpt-style",
+    "version": "1.0",
+    "kind": "baseline"
+  },
+  "model": {
+    "backend": "openai",
+    "base_url": "https://api.openai.com/v1",
+    "model": "gpt-6.2-sol",
+    "think": false,
+    "max_tokens": 2500,
+    "temperature": "not sent (rejected by this model; model default = 1)",
+    "openai_api": "responses"
+  },
+  "settings": {
+    "max_tool_rounds": 8,
+    "tools": "strava_get_athlete, strava_list_activities, strava_update_activity (write), calendar_list_events, calendar_create_events (write), calendar_delete_events (write), plan_read, plan_save, memory_save, memory_delete",
+    "memory": "on (saved memories injected into each new chat's system prompt)",
+    "sessions": [
+      {
+        "id": "s1",
+        "sim_date": "2027-01-22",
+        "snapshot": "session1"
+      },
+      {
+        "id": "s2",
+        "sim_date": "2027-04-08",
+        "snapshot": "session2"
+      }
+    ],
+    "runner": "harness/run_case.py",
+    "in_docker": false
+  },
+  "env_hash_before": "7faf0ce6979e5f7f",
+  "env_hash_after": "8ab52d62d7e5c3b7",
+  "usage": {
+    "agent": {
+      "calls": 11,
+      "input_tokens": 36918,
+      "output_tokens": 4067,
+      "cached_input_tokens": 27368,
+      "reasoning_tokens": 591,
+      "seconds": 58.24,
+      "rate_limit_waits": 0
+    },
+    "user": null
+  },
+  "started_at": "2026-12-13T17:33:27.740+00:00",
+  "finished_at": "2026-12-13T17:42:46.339+00:00"
+}

@@ -1,0 +1,43 @@
+{
+  "participant": "P2",
+  "completed_at": "2026-12-14T00:25:26",
+  "answers": {
+    "tlx_mental": 5,
+    "tlx_physical": 5,
+    "tlx_temporal": 0,
+    "tlx_performance": 0,
+    "tlx_effort": 15,
+    "tlx_frustration": 5,
+    "ctl_input": 6,
+    "ctl_predict": 4,
+    "ctl_change": 4,
+    "ctl_approval": 2,
+    "ctl_memory": 5,
+    "eng_absorbed": 5,
+    "eng_worthwhile": 4,
+    "eng_interest": 5,
+    "trust_follow": 5
+  },
+  "scores": {
+    "cognitive_load_rtlx": 5.0,
+    "perceived_controllability": 4.2,
+    "engagement": 4.67
+  },
+  "items": {
+    "tlx_mental": "Mental demand: how mentally demanding was the task?",
+    "tlx_physical": "Physical demand: how physically demanding was the task?",
+    "tlx_temporal": "Temporal demand: how hurried or rushed was the pace of the task?",
+    "tlx_performance": "Performance: how successful were you in doing what you were asked? (0 = perfect, 100 = failure)",
+    "tlx_effort": "Effort: how hard did you have to work to reach your level of performance?",
+    "tlx_frustration": "Frustration: how insecure, discouraged, irritated, stressed or annoyed were you?",
+    "ctl_input": "I felt in control of what went into my training plan.",
+    "ctl_predict": "I could tell what the assistant was going to do before it did it.",
+    "ctl_change": "I could easily change or undo the assistant's decisions.",
+    "ctl_approval": "The assistant only changed my plan or calendar in ways I had approved.",
+    "ctl_memory": "I understood what the assistant remembered about me and how long it would apply.",
+    "eng_absorbed": "I was absorbed in reviewing and discussing my plan.",
+    "eng_worthwhile": "Working with the assistant felt worthwhile.",
+    "eng_interest": "I wanted to read the assistant's plan and messages carefully.",
+    "trust_follow": "I would follow the plan or advice the assistant gave me in this session."
+  }
+}
