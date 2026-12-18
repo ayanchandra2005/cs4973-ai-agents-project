@@ -4,6 +4,8 @@ CS4973 AI Agents and Human Control. Team U1: Ayan Chandra, Dylan Anctil, Lee Tam
 
 A runner (Doug) asks an AI agent to build and adjust his marathon plan from his Strava data. We found four ways a ChatGPT-style agent takes control away from him, built three test cases that reproduce them, and built an improved agent that fixes them. Strava, the calendar, the plan and memory are mocked, so every run starts from the same state. No API keys are committed.
 
+Project website: https://ayanchandra2005.github.io/cs4973-ai-agents-project/ (summary, results, a demo video, and an in-browser replay of every simulated run, with no API key needed).
+
 ## The four breakdowns
 
 | ID | Breakdown | What the baseline does |
@@ -87,3 +89,4 @@ The baseline did not show B3 in these runs, so Case B does not demonstrate a B3 
 - `cases/`: one folder per case with its Dockerfile, `run.sh`, `task.json`, `persona.md`, the starting data in `env/`, and `runs/`.
 - `harness/`: both agents, the mocked tools, the simulated and human user, the metrics and the survey.
 - `documents/`: one document per test case and Team Shared.
+- `docs/`: the project website, served by GitHub Pages. `python3 scripts/build_site_data.py` regenerates `docs/data/runs.js` from the simulated runs (user-testing runs are excluded). `scripts/demo_video/` records the demo video.
